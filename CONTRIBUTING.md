@@ -4,7 +4,7 @@ Thanks for helping improve these project templates. By contributing, you agree t
 
 ## Contributing an agent
 
-Agents are the instruction files that `create-project.sh` (in [new-project](https://github.com/themickredmanshow/new-project)) copies to `AGENTS.md` in new projects. Each agent is a single Markdown file in `agents/`.
+Agents are the instruction files which can be used in new or existing projects. Each agent is a single Markdown file in `agents/`.
 
 ### File format
 
@@ -49,14 +49,6 @@ Check the format from this repository's root:
 ```sh
 zsh scripts/validate-agents.sh
 ```
-
-Then check that the generator builds a project from it. Clone [new-project](https://github.com/themickredmanshow/new-project) and run this from its root, replacing `<id>` with your agent's ID without `-agent-template` and `<path>` with this repository's path:
-
-```sh
-zsh create-project.sh --agents-source <path> --dry-run --profile <id> --name test --title Test --purpose Testing --app none
-```
-
-To create a real project, run the same command without `--dry-run` in a temporary folder outside the repository, then check that `AGENTS.md` has your title and no unfilled placeholders.
 
 ### Pull requests
 
