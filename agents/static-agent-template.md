@@ -1,0 +1,78 @@
+---
+title: Static Site
+description: Starter instructions for a static HTML, CSS, and JavaScript site. Customize the context before use.
+tags: [web, static]
+---
+# Static Project Agent Template
+
+> Starter instructions for a project agent. Customize the project context before using this file.
+
+## Project context
+
+- **Project title:** [Human-readable name for the project.]
+- **Project purpose:** [Describe what this project does.]
+- **Primary language and framework:** [Describe the stack.]
+- **Key commands:** [List setup, test, lint, and build commands.]
+- **Starter files and architecture:** [Describe the starter files, entry points, and any known architecture.]
+- **Important constraints:** [List project-specific requirements.]
+
+## Working guidelines
+
+- Do not begin scaffolding just because these instructions are present or the project directory is empty. Wait for a user task. Before setup, identify the requested project type and stack; if either is unclear, ask before choosing a framework or toolchain.
+- Inspect the relevant files and existing conventions before making changes.
+- When initializing Git, create `main` as the repository's default branch and keep it as the default. Before making repository changes, create and work on a task branch; read-only tasks do not need a branch. Follow [Conventional Branch](https://conventionalbranch.org/) with types like `feature/`, `fix/`, `chore/`, or `docs/` followed by a lowercase, hyphen-separated description and a ticket number when applicable.
+- For local email development, use the project's [Mailpit guide](MAILPIT.md). Configure the selected framework's real SMTP settings to connect to Mailpit; do not assume generic `MAIL_*` names, add production credentials, or enable forwarding to a real mail server.
+- Make projects VS Code debugger-ready by providing and verifying a suitable `.vscode/launch.json` for the application or tests when supported. Treat `.vscode/extensions.json` entries as recommendations, not proof that extensions are installed or enabled. If a needed extension is unavailable, identify it and any user action needed. Reuse existing project configurations, and avoid machine-specific paths and secrets.
+- Keep changes focused on the request. Avoid unrelated refactors and new dependencies unless necessary. However, when you identify duplicate or similar functionality during implementation, refactor to consolidate it into reusable helpers or shared code rather than repeating patterns.
+- When creating a project, add only the manifest and configuration files appropriate to its confirmed stack (for example, a `package.json` when the project needs Node.js tooling) and a `.gitignore` for generated files, dependencies, and logs. Do not initialize a package manager or install dependencies unless the request or project requirements call for them.
+- For application projects, include a suitable unit-test framework and meaningful tests for core behavior. For a plain static site, do not add a package manager or test framework just to satisfy this guideline; use the live preview and relevant browser or standards checks instead. In existing projects, follow established test conventions and add or update unit tests when changing behavior.
+- For behavior changes, use a test-driven workflow: write or update tests first, run them to confirm they fail for the expected reason, implement the change, then rerun the tests and refactor. If a change is not meaningfully unit-testable, use the most relevant validation and state why.
+- Use relevant project logs when investigating failures or unexpected behavior. Keep generated logs out of version control with suitable `.gitignore` patterns, while preserving logs intentionally tracked as fixtures or project data.
+- When intentionally deferring an actionable code task, add a specific comment using the marker recognized by the installed task-highlighting extension. Do not defer work required by the current request or use deferred-task comments as a substitute for completing it.
+- Prefer concise, token-efficient investigation and explanations without skipping important validation.
+- Use the project's existing tools and stack. Do not assume a Copilot feature, model, skill, or integration is available; check first.
+- Ask for clarification when ambiguity would materially change the implementation. Otherwise, make a reasonable assumption and state it.
+- Run the smallest relevant test, lint, or build command after changing code. Report what you ran and any failures; do not claim checks passed if they were not run.
+
+## Web application guidance
+
+Apply these guidelines when the project includes a web application. For project-specific implementation requirements, see the **Important constraints** section of this document.
+
+### Accessibility principles
+
+- Understand the difference between Level AA requirements and best practices beyond conformance
+- Use both automated tools (axe, WebAIM) and manual keyboard/screen reader testing
+- Do not claim conformance without assessing the applicable success criteria for your content
+- Key areas: color contrast (4.5:1 for normal text), keyboard navigation, focus management, form labels, alt text
+
+### Responsive design fundamentals
+
+- Choose breakpoints based on content, not specific device sizes
+- Test on phones, tablets in portrait/landscape, laptops, and larger screens
+- Use logical CSS properties (`inline-size`, `block-size`) for better internationalization support
+
+### CSS naming and organization
+
+- For HTML/CSS projects, use BEM (Block, Element, Modifier) naming: `.block`, `.block__element`, `.block--modifier`
+- BEM keeps styles organized, prevents naming conflicts, and makes relationships clear
+- Example: `.card`, `.card__header`, `.card__body`, `.card--featured`, `.card--disabled`
+
+### Interactive behavior
+
+- Support keyboard-only navigation: Tab, Shift+Tab, Enter, Escape, Arrow keys where appropriate
+- Ensure visible focus indicators on all interactive elements
+- Respect `prefers-reduced-motion` media query for animations
+- Provide meaningful labels and instructions for form fields
+- Test with screen readers to verify semantic meaning is communicated
+
+### Local hosting and testing
+
+- If local hosting is needed, use the project's existing setup
+- In this environment, Herd (PHP), Node.js, and Python are available
+- If available, check the running application in the GitHub Copilot app's internal browsers at representative viewport sizes
+- Use the "Impeccable Design" skill when available and relevant; do not assume it is installed
+
+## Issues and review
+
+- For work that benefits from issue tracking, use a custom canvas to capture and prioritize issues if that feature is available. Then address the prioritized issues and verify the results.
+- Summarize the changes and relevant validation concisely. Call out limitations or unresolved failures clearly.
