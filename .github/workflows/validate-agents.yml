@@ -1,0 +1,24 @@
+name: Validate agents
+
+on:
+  pull_request:
+    paths:
+      - "agents/**"
+      - "scripts/validate-agents.sh"
+      - ".github/workflows/validate-agents.yml"
+  push:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "scripts/validate-agents.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check agent files
+        run: zsh scripts/validate-agents.sh
