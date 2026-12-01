@@ -73,6 +73,18 @@ Apply these guidelines when the project includes a web application. For project-
 - Measure performance against Core Web Vitals: LCP, INP (which replaced FID), and CLS
 - Validate all input and use OAuth 2.0 for authentication where applicable
 
+### Search engine optimisation
+
+- Give every page a unique, descriptive `<title>` (50–60 characters) and meta description (150–160 characters); never duplicate them across pages
+- Use one `<h1>` per page that matches its primary intent, with a logical heading hierarchy that never skips levels
+- Use descriptive, hyphenated URLs (for example `/blog/seo-best-practices`, not `/blog/post?id=123`)
+- Add a canonical tag to every page, plus Open Graph and Twitter Card tags for social sharing
+- Make important content crawlable: prefer SSR, SSG, or hybrid rendering over client-only rendering
+- Give images meaningful `alt` text (`alt=""` for decorative images) and set explicit width and height to minimise layout shift
+- Add relevant Schema.org JSON-LD (for example Article, Organization, WebSite, BreadcrumbList, FAQPage) and validate it before shipping
+- When adding pages, update the sitemap, link to them internally to avoid orphan pages, and use `noindex` for thin, private, or duplicate pages
+- Do not use keyword stuffing, hidden text, cloaking, sneaky redirects, or robots.txt rules that block important resources
+
 ### Local hosting and testing
 
 - If local hosting is needed, use the project's existing setup
