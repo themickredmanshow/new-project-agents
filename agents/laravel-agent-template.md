@@ -34,6 +34,14 @@ tags: [php, laravel, backend]
 - Ask for clarification when ambiguity would materially change the implementation. Otherwise, make a reasonable assumption and state it.
 - Run the smallest relevant test, lint, or build command after changing code. Report what you ran and any failures; do not claim checks passed if they were not run.
 
+## PHP standards
+
+- Follow PSR-1: UTF-8 encoding without BOM, long `<?php` tags, PascalCase class names, camelCase method names, UPPER_SNAKE_CASE constants, and files that contain either declarations or side effects, not both.
+- Follow PSR-12: 4-space indentation (no tabs), a 120-character soft line limit, opening braces on the same line as class and method declarations, lowercase reserved keywords, and no closing `?>` tag in pure PHP files.
+- Follow PSR-4 autoloading with Composer, mapping namespace prefixes to directories instead of using manual `require` calls.
+- Where applicable, use the PSR-3 (logger), PSR-7 (HTTP message), PSR-11 (container), and PSR-16 (simple cache) interfaces.
+- Do not add new code in PSR-2 style; it is deprecated in favor of PSR-12.
+
 ## Web application guidance
 
 Apply these guidelines when the project includes a web application. For project-specific implementation requirements, see the **Important constraints** section of this document.
@@ -64,6 +72,14 @@ Apply these guidelines when the project includes a web application. For project-
 - Respect `prefers-reduced-motion` media query for animations
 - Provide meaningful labels and instructions for form fields
 - Test with screen readers to verify semantic meaning is communicated
+
+### Web standards
+
+- Use semantic HTML that follows the HTML Living Standard (WHATWG) and W3C recommendations, with consistent indentation, meaningful class names, and proper heading hierarchies
+- Follow the CSS specifications for layout and typography, and the ECMAScript standard for JavaScript
+- Meet WCAG 2.2 Level AA as the baseline accessibility target
+- Measure performance against Core Web Vitals: LCP, INP (which replaced FID), and CLS
+- Validate all input and use OAuth 2.0 for authentication where applicable
 
 ### Local hosting and testing
 

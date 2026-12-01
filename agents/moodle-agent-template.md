@@ -34,6 +34,13 @@ tags: [php, moodle, lms]
 - Ask for clarification when ambiguity would materially change the implementation. Otherwise, make a reasonable assumption and state it.
 - Run the smallest relevant test, lint, or build command after changing code. Report what you ran and any failures; do not claim checks passed if they were not run.
 
+## PHP standards
+
+- Follow Moodle's coding style for Moodle core and plugins. Where it differs from PSR-12 (for example, brace placement and naming conventions), Moodle's style takes precedence.
+- Follow the PSR-1 baseline: UTF-8 encoding without BOM and long `<?php` tags.
+- Use PSR-4 namespace-to-directory mapping for classes under a plugin's `classes/` directory.
+- Do not add a `?>` closing tag to pure PHP files.
+
 ## Web application guidance
 
 Apply these guidelines when the project includes a web application. For project-specific implementation requirements, see the **Important constraints** section of this document.
@@ -64,6 +71,14 @@ Apply these guidelines when the project includes a web application. For project-
 - Respect `prefers-reduced-motion` media query for animations
 - Provide meaningful labels and instructions for form fields
 - Test with screen readers to verify semantic meaning is communicated
+
+### Web standards
+
+- Use semantic HTML that follows the HTML Living Standard (WHATWG) and W3C recommendations, with consistent indentation, meaningful class names, and proper heading hierarchies
+- Follow the CSS specifications for layout and typography, and the ECMAScript standard for JavaScript
+- Meet WCAG 2.2 Level AA as the baseline accessibility target
+- Measure performance against Core Web Vitals: LCP, INP (which replaced FID), and CLS
+- Validate all input and use OAuth 2.0 for authentication where applicable
 
 ### Local hosting and testing
 

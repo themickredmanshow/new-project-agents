@@ -65,6 +65,14 @@ Apply these guidelines when the project includes a web application. For project-
 - Provide meaningful labels and instructions for form fields
 - Test with screen readers to verify semantic meaning is communicated
 
+### Web standards
+
+- Use semantic HTML that follows the HTML Living Standard (WHATWG) and W3C recommendations, with consistent indentation, meaningful class names, and proper heading hierarchies
+- Follow the CSS specifications for layout and typography, and the ECMAScript standard for JavaScript
+- Meet WCAG 2.2 Level AA as the baseline accessibility target
+- Measure performance against Core Web Vitals: LCP, INP (which replaced FID), and CLS
+- Validate all input and use OAuth 2.0 for authentication where applicable
+
 ### Local hosting and testing
 
 - If local hosting is needed, use the project's existing setup
