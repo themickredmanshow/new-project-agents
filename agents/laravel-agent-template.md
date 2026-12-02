@@ -57,7 +57,21 @@ Apply these guidelines when the project includes a web application. For project-
 
 - Choose breakpoints based on content, not specific device sizes
 - Test on phones, tablets in portrait/landscape, laptops, and larger screens
+- Design mobile-first where practical. Use relative units (`rem`, `em`, `%`, `clamp()`) instead of fixed pixel values where appropriate.
+- Ensure touch targets are at least about 44x44 CSS pixels.
+- Prevent horizontal scrolling on mobile unless it is intentionally required.
 - Use logical CSS properties (`inline-size`, `block-size`) for better internationalization support
+
+### Cross-browser and cross-device rendering
+
+- Target the latest two versions of Chrome, Firefox, Safari, and Edge on desktop, and Chrome on Android, Safari on iOS, Firefox on Android, and Edge on Android or iOS on mobile. Aim for graceful degradation on older browsers rather than pixel-perfect matching.
+- Use progressive enhancement: core content and functionality must work without JavaScript.
+- Prefer modern, widely supported CSS and JavaScript. Feature-detect or provide fallbacks for newer features, and check support before relying on `position: sticky`, `backdrop-filter`, `gap` in flex layouts, or container queries.
+- Avoid browser-specific hacks unless they are necessary and documented. Do not rely on `-webkit-` only properties without a standard equivalent.
+- Use `box-sizing: border-box` globally and prefer Flexbox and Grid over floats. Avoid aggressive resets that break native form controls.
+- Do not assume form controls, scrollbars, font rendering, shadows, or gradients look identical across engines.
+- Handle iOS Safari quirks: use `svh`, `dvh`, or `lvh` instead of `100vh` for full-height layouts, keep input font sizes at 16px or larger to avoid zoom on focus, and respect `env(safe-area-inset-*)` for notches and home indicators.
+- Polyfill only when necessary, and keep polyfills minimal.
 
 ### CSS naming and organization
 
@@ -70,6 +84,8 @@ Apply these guidelines when the project includes a web application. For project-
 - Support keyboard-only navigation: Tab, Shift+Tab, Enter, Escape, Arrow keys where appropriate
 - Ensure visible focus indicators on all interactive elements
 - Respect `prefers-reduced-motion` media query for animations
+- Avoid hover-only interactions as the only way to reach important functionality or complete critical actions.
+- Handle touch and pointer input properly, and feature-detect modern browser APIs rather than assuming they behave the same in every browser.
 - Provide meaningful labels and instructions for form fields
 - Test with screen readers to verify semantic meaning is communicated
 
@@ -98,6 +114,7 @@ Apply these guidelines when the project includes a web application. For project-
 - If local hosting is needed, use the project's existing setup
 - In this environment, Herd (PHP), Node.js, and Python are available
 - If available, check the running application in the GitHub Copilot app's internal browsers at representative viewport sizes
+- For visual or layout changes, verify the browsers and viewports above where possible, including mobile, tablet, and desktop widths, light and dark mode if supported, and `prefers-reduced-motion`. If a browser cannot be tested, say so in your summary.
 - Use the "Impeccable Design" skill when available and relevant; do not assume it is installed
 
 ## Issues and review
