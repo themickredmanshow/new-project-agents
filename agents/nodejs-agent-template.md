@@ -34,6 +34,17 @@ tags: [javascript, nodejs, backend]
 - Ask for clarification when ambiguity would materially change the implementation. Otherwise, make a reasonable assumption and state it.
 - Run the smallest relevant test, lint, or build command after changing code. Report what you ran and any failures; do not claim checks passed if they were not run.
 
+## Node.js standards
+
+- Declare the supported Node.js version in `package.json` (`engines`) and an `.nvmrc`, and target an active LTS release unless the project requires otherwise.
+- Use one package manager per project and commit its lockfile. Install with `npm ci` (or the equivalent) in CI and when reproducing a build.
+- Use TypeScript for new application code unless the existing project is JavaScript, with `strict` enabled. Do not convert an existing JavaScript project without a request to do so.
+- Validate request bodies, query parameters, and webhook payloads at API boundaries with a schema validator, and return consistent error responses.
+- Keep secrets in environment variables. Commit an `.env.example` with placeholder values, and keep `.env` in `.gitignore`.
+- For React, Next.js, or other frameworks that render on both server and client, keep server-only secrets out of client bundles. Expose only values meant for the browser, using the framework's public variable prefix.
+- Handle async errors explicitly. Do not leave promises unhandled, and set timeouts on outbound HTTP and database calls.
+- Use the project's existing linter and formatter (for example ESLint and Prettier) and run them with the tests before handover.
+
 ## Web application guidance
 
 Apply these guidelines when the project includes a web application. For project-specific implementation requirements, see the **Important constraints** section of this document.

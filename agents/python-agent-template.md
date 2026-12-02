@@ -34,6 +34,17 @@ tags: [python, backend]
 - Ask for clarification when ambiguity would materially change the implementation. Otherwise, make a reasonable assumption and state it.
 - Run the smallest relevant test, lint, or build command after changing code. Report what you ran and any failures; do not claim checks passed if they were not run.
 
+## Python standards
+
+- Declare the supported Python version (`requires-python` in `pyproject.toml`, or the equivalent in the project). Use a virtual environment, and keep it out of version control.
+- Pin dependencies with the project's lock mechanism (for example `uv.lock`, `poetry.lock`, or a pinned `requirements.txt`), and reproduce installs from the lock file.
+- Add type hints to public functions and classes. Run the project's type checker (for example `mypy` or `pyright`) when it is configured.
+- Read configuration and credentials from environment variables. Commit an `.env.example` with placeholders, and keep real `.env` files out of version control.
+- For AI and LLM integrations, keep API keys out of code, make model names and prompts configurable, set timeouts and retries on external calls, and validate model output before acting on it. Never execute model output as code or shell commands without an explicit review step.
+- For data cleaning, OCR, or large file processing, stream or chunk the input rather than loading whole datasets into memory, and make processing steps idempotent so they can be re-run safely.
+- For web scraping or automation, respect the target site's terms and robots rules, rate-limit requests, and set explicit timeouts.
+- Run the project's formatter, linter, type checker, and tests before handover.
+
 ## Web application guidance
 
 Apply these guidelines when the project includes a web application. For project-specific implementation requirements, see the **Important constraints** section of this document.
