@@ -112,4 +112,5 @@ Apply these guidelines when the project includes a web application. For project-
 ## Issues and review
 
 - For work that benefits from issue tracking, use a custom canvas to capture and prioritize issues if that feature is available. Then address the prioritized issues and verify the results.
+- For client work, restate the acceptance criteria before building, confirm any scope change with the client before implementing it, and leave a short handover note covering setup, required configuration (without secrets), and known limitations.
 - Summarize the changes and relevant validation concisely. Call out limitations or unresolved failures clearly.

@@ -27,6 +27,7 @@ tags: [php, backend]
 - When creating a project, add only the manifest and configuration files appropriate to its confirmed stack (for example, a `package.json` when the project needs Node.js tooling) and a `.gitignore` for generated files, dependencies, and logs. Do not initialize a package manager or install dependencies unless the request or project requirements call for them.
 - For application projects, include a suitable unit-test framework and meaningful tests for core behavior. For a plain static site, do not add a package manager or test framework just to satisfy this guideline; use the live preview and relevant browser or standards checks instead. In existing projects, follow established test conventions and add or update unit tests when changing behavior.
 - For behavior changes, use a test-driven workflow: write or update tests first, run them to confirm they fail for the expected reason, implement the change, then rerun the tests and refactor. If a change is not meaningfully unit-testable, use the most relevant validation and state why.
+- For business applications with several users, check role-based access on every read and write, including API routes and background jobs. Record an audit trail for edits to important records, and correct records with a new version rather than overwriting history.
 - Use relevant project logs when investigating failures or unexpected behavior. Keep generated logs out of version control with suitable `.gitignore` patterns, while preserving logs intentionally tracked as fixtures or project data.
 - When intentionally deferring an actionable code task, add a specific comment using the marker recognized by the installed task-highlighting extension. Do not defer work required by the current request or use deferred-task comments as a substitute for completing it.
 - Prefer concise, token-efficient investigation and explanations without skipping important validation.
@@ -120,4 +121,5 @@ Apply these guidelines when the project includes a web application. For project-
 ## Issues and review
 
 - For work that benefits from issue tracking, use a custom canvas to capture and prioritize issues if that feature is available. Then address the prioritized issues and verify the results.
+- For client work, restate the acceptance criteria before building, confirm any scope change with the client before implementing it, and leave a short handover note covering setup, required configuration (without secrets), and known limitations.
 - Summarize the changes and relevant validation concisely. Call out limitations or unresolved failures clearly.

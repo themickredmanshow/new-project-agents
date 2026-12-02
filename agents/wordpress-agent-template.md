@@ -45,6 +45,7 @@ tags: [php, wordpress, cms]
 - Do not use `extract()`, `eval()`, `create_function()`, or the `error_suppression` operator. Do not use `query_posts()` to change the main query; use `pre_get_posts` instead.
 - Load templates with `get_template_part()` and `locate_template()` so child themes can override them. Use template hierarchy and `get_header()` / `get_footer()` rather than hard-coded includes.
 - For block themes, prefer `theme.json` for design tokens and settings over hard-coded inline styles, and use block patterns and template parts instead of duplicated markup.
+- For WooCommerce, use WooCommerce's own hooks, template overrides (copied into the child theme under `woocommerce/`), and product, cart, and order APIs rather than editing plugin files. Keep payment, tax, and shipping settings in the store configuration, not in code, and do not store card data. Test checkout end to end with WooCommerce's test payment gateways before handover.
 
 ## Security
 
@@ -146,4 +147,5 @@ Apply these guidelines when the project includes a web application. For project-
 ## Issues and review
 
 - For work that benefits from issue tracking, use a custom canvas to capture and prioritize issues if that feature is available. Then address the prioritized issues and verify the results.
+- For client work, restate the acceptance criteria before building, confirm any scope change with the client before implementing it, and leave a short handover note covering setup, required configuration (without secrets), and known limitations.
 - Summarize the changes and relevant validation concisely. Call out limitations or unresolved failures clearly.
