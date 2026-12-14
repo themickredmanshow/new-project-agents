@@ -6,6 +6,8 @@ Thanks for helping improve these project templates. By contributing, you agree t
 
 Agents are the instruction files which can be used in new or existing projects. Each agent is a single Markdown file in `agents/`.
 
+To write one interactively, run `zsh create-project.sh --new-agent --agents-source <path to this checkout>` from the new-project repository. The wizard writes the file and runs the validator below; it does not commit. For guidance on writing an agent, see [AGENT-AUTHORING.md](AGENT-AUTHORING.md).
+
 ### File format
 
 1. **Name the file** `<id>-agent-template.md`. The `<id>` is lowercase letters, numbers, and hyphens, for example `static-agent-template.md`.
