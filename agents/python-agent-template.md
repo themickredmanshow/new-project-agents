@@ -31,6 +31,7 @@ tags: [python, backend]
 - When intentionally deferring an actionable code task, add a specific comment using the marker recognized by the installed task-highlighting extension. Do not defer work required by the current request or use deferred-task comments as a substitute for completing it.
 - Prefer concise, token-efficient investigation and explanations without skipping important validation.
 - Use the project's existing tools and stack. Do not assume a Copilot feature, model, skill, or integration is available; check first.
+- The owner's setup: GitHub Copilot in the GitHub Copilot app, and Hostinger for hosting, with the Hostinger VS Code extension (`hostinger-official.hostinger-connector`). Use these where they fit the task, and check that the extension is installed before relying on it.
 - Ask for clarification when ambiguity would materially change the implementation. Otherwise, make a reasonable assumption and state it.
 - Run the smallest relevant test, lint, or build command after changing code. Report what you ran and any failures; do not claim checks passed if they were not run.
 
