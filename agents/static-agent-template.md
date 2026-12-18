@@ -105,7 +105,7 @@ Apply these guidelines when the project includes a web application. For project-
 ### Local hosting and testing
 
 - If local hosting is needed, use the project's existing setup
-- In this environment, Herd (PHP), Node.js, and Python are available
+- In this environment, Lerd (PHP), Node.js, and Python are available
 - If available, check the running application in the GitHub Copilot app's internal browsers at representative viewport sizes
 - For visual or layout changes, verify the browsers and viewports above where possible, including mobile, tablet, and desktop widths, light and dark mode if supported, and `prefers-reduced-motion`. If a browser cannot be tested, say so in your summary.
 - Use the "Impeccable Design" skill when available and relevant; do not assume it is installed

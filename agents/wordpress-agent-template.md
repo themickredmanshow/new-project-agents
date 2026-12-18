@@ -139,7 +139,7 @@ Apply these guidelines when the project includes a web application. For project-
 ### Local hosting and testing
 
 - If local hosting is needed, use the project's existing setup, such as `wp-env` or Local, if one is present
-- In this environment, Herd (PHP), Node.js, and Python are available. Do not install WordPress, `wp-env`, or other tooling without the user's approval
+- In this environment, Lerd (PHP), Node.js, and Python are available. Do not install WordPress, `wp-env`, or other tooling without the user's approval
 - Use WP-CLI for scripted setup and checks when it is already available in the project or environment
 - If available, check the running site in the GitHub Copilot app's internal browsers at representative viewport sizes
 - For visual or layout changes, verify the browsers and viewports above where possible, including mobile, tablet, and desktop widths, light and dark mode if supported, and `prefers-reduced-motion`. If a browser cannot be tested, say so in your summary.
