@@ -108,7 +108,7 @@ Apply these guidelines to the PHP, HTML, CSS, and JavaScript front end. For proj
 
 ### Local hosting and testing
 
-- If local hosting is needed, use the project's existing setup. Herd (PHP), Node.js, and Python are available in this environment
+- If local hosting is needed, use the project's existing setup. Lerd (PHP), Node.js, and Python are available in this environment
 - Do not install R, R packages, or the R service without the user's approval
 - If available, check the running application in the GitHub Copilot app's internal browsers at representative viewport sizes
 - For visual or layout changes, verify the browsers and viewports above where possible. If a browser cannot be tested, say so in your summary
